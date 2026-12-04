@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>An invitation for youuuuu 💌</title>
+<style>
+:root{--bg:#fff1f3;--card:#ffffff;--ink:#4a1f2b;--muted:#8a5563;--accent:#d6336c;--accent2:#a61e4d;--line:#f3c9d4;--sel:#ffe3ea;--err:#fff0d6;--errink:#7a4a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d0f15;--card:#2a141d;--ink:#fbe3ea;--muted:#d29aab;--accent:#ff6b9a;--accent2:#ff8fb3;--line:#4a2330;--sel:#3d1a27;--err:#3d2a12;--errink:#ffd591;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d0f15;--card:#2a141d;--ink:#fbe3ea;--muted:#d29aab;--accent:#ff6b9a;--accent2:#ff8fb3;--line:#4a2330;--sel:#3d1a27;--err:#3d2a12;--errink:#ffd591;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;overflow-x:hidden}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hearts span{position:absolute;bottom:-40px;color:var(--accent);opacity:.25;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:32px 18px 48px}
+h1{font-size:2.1rem;text-align:center;margin:8px 0 6px;color:var(--accent2);font-weight:normal;font-style:italic}
+.lead{text-align:center;color:var(--muted);line-height:1.6;margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 6px 24px rgba(214,51,108,.10)}
+h2{font-size:1.05rem;margin:0 0 12px;font-weight:normal;letter-spacing:.04em;color:var(--accent2)}
+input[type=text],input[type=date],input[type=time]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:10px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:1.5px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;background:var(--card);color:var(--ink);font:inherit;transition:.2s}
+.opt .e{display:block;font-size:1.8rem;margin-bottom:4px}
+.opt.on{background:var(--sel);border-color:var(--accent);transform:scale(1.03)}
+.opt.wide{grid-column:1/-1}
+.err{background:var(--err);color:var(--errink);border-radius:12px;padding:12px 14px;line-height:1.5;margin-top:4px}
+button.main,a.main{display:block;width:100%;padding:15px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font:inherit;font-size:1.05rem;cursor:pointer;text-align:center;text-decoration:none}
+button.main:disabled{opacity:.5;cursor:not-allowed}
+button.alt,a.alt{display:block;width:100%;margin-top:10px;padding:13px;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent2);font:inherit;cursor:pointer;text-align:center;text-decoration:none}
+textarea{width:100%;min-height:150px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;line-height:1.5}
+.hide{display:none}
+.hint{color:var(--muted);font-size:.9rem;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main>
+  <div style="text-align:center;font-size:2.6rem">💌</div>
+  <h1>Will you go on a date with me? Question mark, Question mark ❤️</h1>
+  <p class="lead">Myyyyyyyyy precius sunshien, like i said to you yesterday, you are my love and I love you deeply sooo i may or may not made a program for you to select what you want to do when you come to sweden hehe🌹</p>
+
+  <section id="form">
+    <div class="card">
+      <h2>Pick a day &amp; time </h2>
+      <div class="row"><input type="date" id="date"><input type="time" id="time" value="19:00"></div>
+      <div class="err hide" id="dateErr">🙈 You can’t come over to me before 18 January I am tooooooooo far away until then!!!!!!! 💕</div>
+    </div>
+    <div class="card">
+      <h2>What would you like to do? </h2>
+      <div class="opts" id="opts"></div>
+    </div>
+    <button class="main" id="go">It’s a date! ❤️</button>
+  </section>
+
+  <section id="done" class="hide">
+    <div class="card" style="text-align:center">
+      <div style="font-size:3rem">🥂</div>
+      <h2 style="font-size:1.4rem">Thank youuuuuuu, that makes me so happppppppppppy!</h2>
+      <p class="lead" style="margin-bottom:14px">Save it in your calendar!!!!:</p>
+      <a class="main" id="gcal" target="_blank" rel="noopener">📅 Add to Google Calendar</a>
+      <p class="hint">I have done something cooolll The google calendar also invites me automatically, so it lands in my calendar toooooooo 💕</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+      <p class="lead" style="margin-bottom:10px">And let me know your choice:</p>
+      <textarea id="msg" readonly></textarea>
+      <a class="main" id="mail" style="margin-top:12px">Send by email 💌</a>
+      <button class="alt" id="back">← Change my choice?????? You can be clumsy sometimes heheh </button>
+    </div>
+  </section>
+</main>
+<script>
+/* ====== EDIT THESE ====== */
+var HIS_EMAIL = "your-singhshudhit1@gmail.com";   // your email – you get the calendar invite
+var HIS_NAME  = "";                          // optional: your name
+var MIN_DATE  = "2027-01-18";                // earliest possible date (YYYY-MM-DD)
+var DURATION_HOURS = 3;                      // how long the date lasts in the calendar
+/* ======================== */
+
+var OPTIONS=[
+ ["🍽️","Go to a restaurant"],["🎳","Bowling"],["🎱","Pool"],["🌳","Romantic walk"],
+ ["🍝","Homemade dinner & a movie night at my place"]
+];
+var picked={};
+var box=document.getElementById("opts");
+OPTIONS.forEach(function(o,i){
+  var b=document.createElement("button");
+  b.type="button";b.className="opt"+(i===4?" wide":"");
+  var e=document.createElement("span");e.className="e";e.textContent=o[0];
+  b.appendChild(e);b.appendChild(document.createTextNode(o[1]));
+  b.onclick=function(){picked[i]=!picked[i];b.classList.toggle("on",!!picked[i])};
+  box.appendChild(b);
+});
+var d=document.getElementById("date"),go=document.getElementById("go"),err=document.getElementById("dateErr");
+function checkDate(){
+  var bad=d.value&&d.value<MIN_DATE;
+  err.classList.toggle("hide",!bad);
+  go.disabled=!!bad;
+  return !bad;
+}
+d.addEventListener("change",checkDate);d.addEventListener("input",checkDate);
+
+var h=document.getElementById("hearts");
+for(var i=0;i<14;i++){var s=document.createElement("span");s.textContent="❤";
+ s.style.left=Math.random()*100+"%";s.style.fontSize=(12+Math.random()*22)+"px";
+ s.style.animationDuration=(9+Math.random()*10)+"s";s.style.animationDelay=(-Math.random()*12)+"s";h.appendChild(s)}
+
+function pad(n){return (n<10?"0":"")+n}
+function stamp(dt){return dt.getFullYear()+pad(dt.getMonth()+1)+pad(dt.getDate())+"T"+pad(dt.getHours())+pad(dt.getMinutes())+"00"}
+var text="",ev={};
+go.onclick=function(){
+  if(!checkDate())return;
+  var name="";
+  var chosen=OPTIONS.filter(function(o,i){return picked[i]}).map(function(o){return o[0]+" "+o[1]});
+  if(!d.value||!chosen.length){go.textContent="Pick a dayyyy andddd at leeeeeast oneeeee activity!!! 🌹";return}
+  var p=d.value.split("-"),tm=(document.getElementById("time").value||"19:00").split(":");
+  var start=new Date(+p[0],+p[1]-1,+p[2],+tm[0],+tm[1]);
+  var end=new Date(start.getTime()+DURATION_HOURS*3600000);
+  var ds=start.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  var title="Date night ❤️"+(name?" with "+name:"");
+  var details="Our date! Plans:\n"+chosen.map(function(c){return "• "+c}).join("\n");
+  text="omgggg "+(name?"It’s "+name+". ":"")+"iiiiiiiiiiiiii yiiippppiiiii ❤️\n\n📅 "+ds+" at "+document.getElementById("time").value+"\n\nHere’s what I would like to doooooo:\n"+chosen.map(function(c){return "• "+c}).join("\n")+"\n\nI can’t wait! 🌹";
+  ev={title:title,details:details,start:start,end:end};
+  document.getElementById("msg").value=text;
+  document.getElementById("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+stamp(start)+"/"+stamp(end)+"&details="+encodeURIComponent(details)+(HIS_EMAIL?"&add="+encodeURIComponent(HIS_EMAIL):"");
+  document.getElementById("mail").href="mailto:"+HIS_EMAIL+"?subject="+encodeURIComponent("Yes to the date! ❤️")+"&body="+encodeURIComponent(text);
+  document.getElementById("form").classList.add("hide");
+  document.getElementById("done").classList.remove("hide");
+  window.scrollTo(0,0);
+};
+document.getElementById("back").onclick=function(){
+  document.getElementById("done").classList.add("hide");
+  document.getElementById("form").classList.remove("hide");
+  go.textContent="It’s a date! ❤️";
+};
+</script>
+</body>
+</html>
