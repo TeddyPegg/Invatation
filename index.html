@@ -66,7 +66,8 @@ textarea{width:100%;min-height:150px;padding:12px;border-radius:12px;border:1px 
       <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
       <p class="lead" style="margin-bottom:10px">And let me know your choice:</p>
       <textarea id="msg" readonly></textarea>
-      <a class="main" id="mail" style="margin-top:12px">Send by email 💌</a>
+      <a class="main" id="mail" target="_blank" rel="noopener" style="margin-top:12px">Send by email 💌</a>
+      <a class="alt" id="mail2" target="_blank" rel="noopener">Use my email app instead</a>
       <button class="alt" id="back">← Change my choice?????? You can be clumsy sometimes heheh </button>
     </div>
   </section>
@@ -125,7 +126,9 @@ go.onclick=function(){
   ev={title:title,details:details,start:start,end:end};
   document.getElementById("msg").value=text;
   document.getElementById("gcal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+stamp(start)+"/"+stamp(end)+"&details="+encodeURIComponent(details)+(HIS_EMAIL?"&add="+encodeURIComponent(HIS_EMAIL):"");
-  document.getElementById("mail").href="mailto:"+HIS_EMAIL+"?subject="+encodeURIComponent("Yes to the date! ❤️")+"&body="+encodeURIComponent(text);
+  var subj=encodeURIComponent("Yes to the date! ❤️"),body=encodeURIComponent(text);
+  document.getElementById("mail").href="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(HIS_EMAIL)+"&su="+subj+"&body="+body;
+  document.getElementById("mail2").href="mailto:"+HIS_EMAIL+"?subject="+subj+"&body="+body;
   document.getElementById("form").classList.add("hide");
   document.getElementById("done").classList.remove("hide");
   window.scrollTo(0,0);
